@@ -1,12 +1,13 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchTokenListRequest } from "../redux/actions/tokenAction";
+import { fetchTokenListRequest, setSelectedToken } from "../redux/actions/tokenAction";
 import TokenListLogo from "../assets/img/Tokenbar-Logo.png";
 import TopToken from "./common/TopToken";
 import TokenTable from "./TokenTable";
 import TopTokenList from "./common/TopTokenList";
 import "./style.css";
 import { createTheme, useMediaQuery } from "@mui/material";
+import { fetchSwapTransactionListRequest } from "../redux/actions/fetchSwapTrasactionAction";
 
 const TokenList = () => {
   const theme = createTheme({
@@ -28,12 +29,14 @@ const TokenList = () => {
   const [isMediumScreen, setIsMediumScreen] = useState(MediumScreen);
 
   const dispatch = useDispatch();
+
   useEffect(() => {
     // Dispatch the action to fetch token data
     dispatch(fetchTokenListRequest());
   }, [fetchTokenListRequest]);
 
   const tokenList = useSelector((state) => state.tokenReducer.tokenList);
+  const selectedToken = useSelector((state) => state.tokenReducer.selectedToken);
   const loading = useSelector((state) => state.tokenReducer.loading);
   const error = useSelector((state) => state.tokenReducer.error);
 
@@ -121,7 +124,7 @@ const TokenList = () => {
         {isEditing ? (
           <input
             type="text"
-            placeholder={text}
+            placeholder={selectedToken ? selectedToken.symbol : "Select Token/Contract Address ⌄"}
             className="dropdown-button"
             onChange={handleInputChange}
             style={{ fontFamily: "altivo" }}
@@ -133,7 +136,7 @@ const TokenList = () => {
             className="dropdown-button"
             style={{ overflow: "hidden", fontFamily: "altivo" }}
           >
-            {text}
+            {selectedToken ? selectedToken.symbol : "Select Token/Contract Address ⌄"}
           </button>
         )}
         {isEditing && (
@@ -154,7 +157,14 @@ const TokenList = () => {
             }}
           >
             {/* Add your div content here */}
-            <TokenTable tokenData={filteredTokenList} />
+            <TokenTable
+                tokenData={filteredTokenList}
+                setToken={(v) => {
+                  dispatch(setSelectedToken(v))
+                  dispatch(fetchSwapTransactionListRequest(v.id));
+                  setIsEditing(false);
+                }}
+            />
           </div>
         )}
       </div>

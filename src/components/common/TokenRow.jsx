@@ -5,7 +5,7 @@ import { green } from "@mui/material/colors";
 import { removeW } from "../../utils/funcs";
 import "./style.css";
 
-const TokenRow = ({ data }) => {
+const TokenRow = ({ data, setToken }) => {
   const [imageExists, setImageExists] = useState(false);
 
   // useEffect(() => {
@@ -36,6 +36,7 @@ const TokenRow = ({ data }) => {
           alignItems: "center",
         }}
         className="token-header"
+        onClick={() => setToken(data)}
       >
         <img
           src={

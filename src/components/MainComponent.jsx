@@ -44,8 +44,6 @@ const MainComponent = () => {
           </button>
         )}
       </Grid>
-
-
     </Grid>
   );
 };

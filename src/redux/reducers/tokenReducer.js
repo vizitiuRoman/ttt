@@ -1,12 +1,13 @@
 import {
   FETCH_TOKEN_LIST_REQUEST,
   FETCH_TOKEN_LIST_SUCCESS,
-  FETCH_TOKEN_LIST_FAIL,
+  FETCH_TOKEN_LIST_FAIL, SET_SELECTED_TOKEN,
 } from '../actions/tokenAction';
 
 const initialState = {
   loading: false,
   tokenList: [],
+  selectedToken: null,
   error: null,
 };
 
@@ -29,6 +30,11 @@ const tokenReducer = (state = initialState, action) => {
         ...state,
         loading: false,
         error: action.payload,
+      };
+    case SET_SELECTED_TOKEN:
+      return {
+        ...state,
+        selectedToken: action.payload,
       };
     default:
       return state;

@@ -1,5 +1,4 @@
 import { put, takeLatest } from 'redux-saga/effects';
-import { getData } from '../../utils/api';
 import axios from 'axios';
 
 import { 
@@ -8,10 +7,13 @@ import {
     fetchSwapTransactionListFail
  } from '../actions/fetchSwapTrasactionAction';
 
-function* fetchSwapTransactionList() {
+const DEFAULT_TOKEN_ADDRESS = '0x2356d65ba95e9b594336f32e4d0d02d1da1fcc21'
+
+function* fetchSwapTransactionList(action) {
   try {
     // Make an API request to fetch token data
-    const response = yield axios.get("https://swap-api.thetatoken.org/swap/pair/0x2356d65ba95e9b8cbf5ff88841cb5a371dd6ec6a/transactions");
+    const tokenAddress = action.payload || DEFAULT_TOKEN_ADDRESS;
+    const response = yield axios.get(`https://swap-api.thetatoken.org/swap/pair/${tokenAddress}/transactions`);
 
     // Dispatch success action with the received data
     yield put(fetchSwapTransactionListSuccess(response.data.body.transactions));
